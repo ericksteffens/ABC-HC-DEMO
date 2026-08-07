@@ -1,0 +1,17 @@
+{
+  "name": "hcp-webinar-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen-ks": "node scripts/gen-ks.js",
+    "predev": "node scripts/gen-ks.js",
+    "prebuild": "node scripts/gen-ks.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.1"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.local
+*.zip
+
+# Claude settings
+.claude/
+CLAUDE.local.md

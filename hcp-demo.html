@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare Provider | Clinical Solutions &amp; Patient Care Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:       #003A70;
+      --navy-dark:  #002244;
+      --navy-soft:  #e6eef7;
+      --teal:       #0066CC;
+      --teal-dark:  #0055AA;
+      --teal-soft:  #e6f0fa;
+      --ink:        #1a1a2e;
+      --steel:      #4a5568;
+      --line:       #d0dae4;
+      --paper:      #ffffff;
+      --snow:       #f5f7fa;
+      --maxw:       1240px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--maxw), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* ── Utility bar ── */
+    .utility {
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      background: var(--navy-dark);
+      font-size: 13px;
+      color: #c8d8e8;
+    }
+
+    .utility-inner {
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 6px 0;
+    }
+
+    .utility-left,
+    .utility-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-weight: 500;
+    }
+
+    .utility-right a:hover,
+    .utility-left a:hover { color: #ffffff; }
+
+    /* ── Main header ── */
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .main-header-inner {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex: 0 0 auto;
+      text-decoration: none;
+    }
+
+    .brand-wordmark {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .brand-wordmark span {
+      color: var(--teal);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--steel);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #3a4a5c;
+    }
+
+    .main-nav a {
+      border-bottom: 2px solid transparent;
+      padding: 6px 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--navy);
+      border-color: var(--teal);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-ghost {
+      border-color: var(--line);
+      color: var(--steel);
+      background: #fff;
+    }
+
+    .btn-ghost:hover { border-color: var(--navy); color: var(--navy); }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--teal);
+      box-shadow: 0 6px 16px rgba(0, 102, 204, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      box-shadow: 0 8px 20px rgba(0, 85, 170, 0.3);
+    }
+
+    .btn-navy {
+      color: #fff;
+      background: var(--navy);
+    }
+
+    .btn-navy:hover { background: var(--navy-dark); }
+
+    /* ── Hero / carousel ── */
+    .hero {
+      background: linear-gradient(180deg, #f0f4f9 0%, #e6eef7 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 34px 0 26px;
+    }
+
+    .carousel {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 16px 40px rgba(0, 58, 112, 0.1);
+    }
+
+    .slides { position: relative; min-height: 490px; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      padding: 36px 30px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(18px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .slide-copy, .slide-card { position: relative; z-index: 1; }
+
+    .slide-copy h1,
+    .slide-copy h2 {
+      font-size: clamp(30px, 3.6vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 16px;
+      max-width: 680px;
+      color: var(--navy);
+    }
+
+    .slide-copy p {
+      color: #52627a;
+      font-size: clamp(16px, 1.2vw, 19px);
+      margin-bottom: 22px;
+      max-width: 620px;
+    }
+
+    .slide-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .slide-note {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      border: 1px solid #99c4f0;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .slide-card {
+      background: linear-gradient(135deg, var(--navy) 0%, #004488 100%);
+      color: #fff;
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 260px;
+    }
+
+    .slide-card h3 { font-size: 26px; line-height: 1.1; margin-bottom: 10px; font-weight: 800; }
+    .slide-card p { color: #c0d4e8; margin-bottom: 14px; font-size: 15px; }
+
+    .slide-card ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .slide-card li {
+      font-size: 14px;
+      color: #dceaf5;
+    }
+
+    .slide-card li::before {
+      content: "›";
+      margin-right: 8px;
+      color: var(--teal);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .slide-card .btn-primary { align-self: flex-start; }
+
+    .carousel-ui {
+      border-top: 1px solid var(--line);
+      background: #fff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .carousel-dots { display: flex; align-items: center; gap: 8px; }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .dot.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      transform: scale(1.1);
+    }
+
+    .carousel-nav { display: flex; align-items: center; gap: 8px; }
+
+    .arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--steel);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .arrow:hover { border-color: var(--teal); color: var(--teal-dark); }
+
+    /* ── Trusted logos ── */
+    .trusted { padding: 24px 0 12px; }
+
+    .trusted h3 { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); margin-bottom: 14px; }
+
+    .logo-row {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+
+    .logo-pill {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 8px;
+      background: #fff;
+      text-align: center;
+      color: var(--steel);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* ── Sections ── */
+    .section { padding: 52px 0; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal-dark);
+      margin-bottom: 10px;
+    }
+
+    .section h2 {
+      font-size: clamp(28px, 2.8vw, 42px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-lead {
+      color: var(--steel);
+      font-size: clamp(16px, 1.2vw, 19px);
+      margin-bottom: 28px;
+      max-width: 860px;
+    }
+
+    /* ── Capability cards ── */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cap {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      padding: 20px;
+      min-height: 200px;
+      box-shadow: 0 4px 14px rgba(0, 58, 112, 0.06);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cap:hover { transform: translateY(-3px); border-color: var(--teal); }
+
+    .cap-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .cap h4 { font-size: 21px; margin-bottom: 8px; font-weight: 700; color: var(--navy); }
+    .cap p { color: var(--steel); font-size: 14px; line-height: 1.55; }
+
+    /* ── Client stories (dark) ── */
+    .stories {
+      background: linear-gradient(180deg, var(--navy) 0%, #002244 100%);
+      color: #fff;
+    }
+
+    .stories .section-label { color: var(--teal); }
+    .stories h2 { color: #fff; }
+    .stories .section-lead { color: #b0c4d8; }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .story {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 20px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.2s ease;
+    }
+
+    .story:hover { background: rgba(255, 255, 255, 0.1); }
+
+    .story h4 { font-size: 20px; line-height: 1.15; margin-bottom: 8px; font-weight: 700; }
+    .story p { color: #c0d4e4; font-size: 14px; }
+    .story a { color: var(--teal); font-weight: 700; margin-top: 14px; display: inline-block; }
+    .story a:hover { color: #66aaee; }
+
+    /* ── CTA band ── */
+    .cta {
+      margin-top: 28px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cta h3 { font-size: 28px; line-height: 1.1; margin-bottom: 6px; font-weight: 800; }
+    .cta p { color: #b0c4d8; max-width: 600px; font-size: 15px; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--snow);
+      color: var(--steel);
+      padding: 32px 0 40px;
+      font-size: 14px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+
+    .footer-wordmark {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .footer-wordmark span { color: var(--teal); }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--navy); }
+
+    /* ── KRE widget theme overrides ── */
+    .kre {
+      --kre-primary:       #0066CC;
+      --kre-primary-dark:  #0055AA;
+      --kre-primary-light: #e6f0fa;
+      --kre-border:        #99c4f0;
+    }
+    .kre .kre-header { background: linear-gradient(130deg, var(--navy) 0%, #004488 100%); }
+    .kre .kre-header__book, .kre .kre-send, .kre .kre-launcher { background: var(--teal); }
+    .kre .kre-launcher:hover { box-shadow: 0 8px 24px rgba(0, 102, 204, 0.4); }
+    .kre .kre-starter:hover, .kre .kre-avatar-full__chip:hover { border-color: var(--teal); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1160px) {
+      .main-nav { display: none; }
+      .slides { min-height: 560px; }
+      .slide { grid-template-columns: 1fr; }
+      .logo-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .container { width: min(var(--maxw), calc(100% - 26px)); }
+      .main-header-inner { min-height: 70px; }
+      .slide { padding: 20px; }
+      .slide-copy h1, .slide-copy h2 { font-size: clamp(26px, 7vw, 38px); }
+      .logo-row, .cap-grid, .story-grid { grid-template-columns: 1fr; }
+      .cta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="utility">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <a href="#" target="_blank">For Clinicians</a>
+        <a href="#">For Administrators</a>
+        <a href="#">Patient Portal</a>
+      </div>
+      <div class="utility-right">
+        <a href="#">Contact Us</a>
+        <a href="#">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container main-header-inner">
+      <a class="brand" href="#" aria-label="Healthcare Provider home">
+        <div class="brand-text">
+          <span class="brand-wordmark">HC<span>P</span></span>
+          <span class="brand-sub">Healthcare Provider Solutions</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#capabilities">EHR Solutions</a>
+        <a href="#capabilities">Clinical Workflow</a>
+        <a href="#capabilities">Patient Engagement</a>
+        <a href="#capabilities">Compliance &amp; HIPAA</a>
+        <a href="#capabilities">Revenue Cycle</a>
+        <a href="#stories">About Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="#stories">Our Solutions</a>
+        <a class="btn btn-primary" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="carousel" id="hcp-carousel">
+          <div class="slides">
+
+            <article class="slide active" data-slide="0">
+              <div class="slide-copy">
+                <h1>Modern Clinical Technology for Better Patient Outcomes</h1>
+                <p>
+                  Purpose-built healthcare solutions that connect your clinical teams, streamline
+                  administrative workflows, and improve the patient experience — from EHR integration
+                  to intelligent automation across the care continuum.
+                </p>
+                <div class="slide-actions">
+                  <a class="btn btn-primary" href="#capabilities">Explore solutions</a>
+                  <a class="btn btn-ghost" href="#stories">Client outcomes</a>
+                </div>
+                <span class="slide-note">Trusted by leading health systems nationwide</span>
+              </div>
+              <aside class="slide-card">
+                <div>
+                  <h3>AI-Powered Clinical Intelligence</h3>
+                  <p>
+                    Harness AI to surface actionable insights at the point of care — reducing
+                    documentation burden and supporting better clinical decisions.
+                  </p>
+                  <ul>
+                    <li>Real-time clinical decision support</li>
+                    <li>Automated documentation &amp; coding</li>
+                    <li>Predictive patient risk scoring</li>
+                  </ul>
+                </div>
+                <a class="btn btn-primary" href="#contact">Learn more</a>
+              </aside>
+            </article>
+
+            <article class="slide" data-slide="1">
+              <div class="slide-copy">
+                <h2>End-to-End Solutions Across the Care Continuum</h2>
+                <p>
+                  From patient intake through discharge, billing, and follow-up — our platform
+                  connects every stage of the care journey with integrated, scalable technology
+                  built for the complexity of modern healthcare.
+                </p>
+                <div class="slide-actions">
+                  <a class="btn btn-primary" href="#capabilities">See all capabilities</a>
+                  <a class="btn btn-ghost" href="#contact">Speak to an expert</a>
+                </div>
+                <span class="slide-note">EHR · Workflow · Engagement · Compliance · Revenue</span>
+              </div>
+              <aside class="slide-card">
+                <div>
+                  <h3>What can HCP do for your organization?</h3>
+                  <p>
+                    Tailored solutions for every role in your health system — from the bedside
+                    to the back office to the C-suite.
+                  </p>
+                  <ul>
+                    <li>Physicians &amp; Clinical Staff</li>
+                    <li>Nurse Managers &amp; Care Coordinators</li>
+                    <li>Revenue Cycle &amp; Billing Teams</li>
+                    <li>Compliance &amp; IT Leadership</li>
+                  </ul>
+                </div>
+                <a class="btn btn-primary" href="#capabilities">Explore by role</a>
+              </aside>
+            </article>
+
+            <article class="slide" data-slide="2">
+              <div class="slide-copy">
+                <h2>HIPAA-Ready. Interoperable. Built for Scale.</h2>
+                <p>
+                  Our open, standards-based approach means your teams can adopt best-in-class
+                  clinical technology without sacrificing security or compliance — built on
+                  HL7 FHIR, SOC 2 Type II certified, and designed for enterprise health systems.
+                </p>
+                <div class="slide-actions">
+                  <a class="btn btn-primary" href="#contact">Talk to our team</a>
+                  <a class="btn btn-ghost" href="#stories">Read client outcomes</a>
+                </div>
+                <span class="slide-note">HIPAA compliant · HL7 FHIR · SOC 2 Type II</span>
+              </div>
+              <aside class="slide-card">
+                <div>
+                  <h3>Epic &amp; Cerner Integration</h3>
+                  <p>
+                    Certified integrations with major EHR platforms mean faster deployment
+                    and zero disruption to existing clinical workflows.
+                  </p>
+                  <ul>
+                    <li>Epic App Orchard certified</li>
+                    <li>Cerner Code program partner</li>
+                    <li>Oracle Health &amp; eClinicalWorks support</li>
+                  </ul>
+                </div>
+                <a class="btn btn-primary" href="#contact">Learn more</a>
+              </aside>
+            </article>
+
+          </div>
+
+          <div class="carousel-ui">
+            <div class="carousel-dots" aria-label="Slide navigation">
+              <button class="dot active" type="button" data-go="0" aria-label="Go to slide 1"></button>
+              <button class="dot" type="button" data-go="1" aria-label="Go to slide 2"></button>
+              <button class="dot" type="button" data-go="2" aria-label="Go to slide 3"></button>
+            </div>
+            <div class="carousel-nav">
+              <button class="arrow" id="prev-slide" type="button" aria-label="Previous slide">‹</button>
+              <button class="arrow" id="next-slide" type="button" aria-label="Next slide">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trusted">
+          <h3>Trusted by leading health systems nationwide</h3>
+          <div class="logo-row">
+            <div class="logo-pill">Mayo Clinic</div>
+            <div class="logo-pill">Cleveland Clinic</div>
+            <div class="logo-pill">Kaiser Permanente</div>
+            <div class="logo-pill">Johns Hopkins</div>
+            <div class="logo-pill">Mass General</div>
+            <div class="logo-pill">HCA Healthcare</div>
+            <div class="logo-pill">Ascension</div>
+            <div class="logo-pill">CommonSpirit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <p class="section-label">Core Capabilities</p>
+        <h2>Integrated Clinical &amp; Administrative Solutions</h2>
+        <p class="section-lead">
+          A comprehensive suite of healthcare technology — connecting EHR systems, clinical workflows,
+          patient engagement, compliance, and revenue cycle into one unified platform.
+        </p>
+
+        <div class="cap-grid">
+          <article class="cap">
+            <span class="cap-num">01</span>
+            <h4>EHR Integration</h4>
+            <p>Seamless, certified connections to Epic, Cerner, Oracle Health, and eClinicalWorks — no rip-and-replace, no workflow disruption.</p>
+          </article>
+          <article class="cap">
+            <span class="cap-num">02</span>
+            <h4>Clinical Workflow</h4>
+            <p>Automate care team coordination, handoffs, and documentation — giving clinicians more time with patients and less time on screens.</p>
+          </article>
+          <article class="cap">
+            <span class="cap-num">03</span>
+            <h4>Patient Engagement</h4>
+            <p>Digital outreach, scheduling, education, and self-service tools that improve outcomes, reduce no-shows, and strengthen care relationships.</p>
+          </article>
+          <article class="cap">
+            <span class="cap-num">04</span>
+            <h4>Compliance &amp; HIPAA</h4>
+            <p>Built-in privacy safeguards, audit trails, and compliance reporting — meeting regulatory requirements without slowing your clinical teams.</p>
+          </article>
+          <article class="cap">
+            <span class="cap-num">05</span>
+            <h4>Revenue Cycle</h4>
+            <p>Optimize billing accuracy, claims processing, and denial management — improving collection rates and reducing administrative overhead.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stories" id="stories">
+      <div class="container">
+        <p class="section-label">Client Outcomes</p>
+        <h2>Better care. Better operations. Proven results.</h2>
+        <p class="section-lead">
+          Health systems across the country rely on our platform to improve clinical outcomes,
+          reduce administrative burden, and meet the demands of modern healthcare delivery.
+        </p>
+
+        <div class="story-grid">
+          <article class="story">
+            <div>
+              <h4>Regional health system reduces documentation time by 40%</h4>
+              <p>Workflow automation eliminated redundant charting and gave clinicians more time at the bedside — across 8 facilities and 1,200 providers.</p>
+            </div>
+            <a href="#contact">Read the story</a>
+          </article>
+          <article class="story">
+            <div>
+              <h4>Integrated network improves patient engagement by 65%</h4>
+              <p>Digital outreach tools reduced no-show rates and improved medication adherence across 12 ambulatory locations.</p>
+            </div>
+            <a href="#contact">Read the story</a>
+          </article>
+          <article class="story">
+            <div>
+              <h4>Community hospital achieves 98% HIPAA audit score</h4>
+              <p>Built-in compliance monitoring and automated staff training eliminated regulatory risk across the entire organization.</p>
+            </div>
+            <a href="#contact">Read the story</a>
+          </article>
+        </div>
+
+        <div class="cta" id="contact">
+          <div>
+            <h3>Ready to talk to a healthcare solutions specialist?</h3>
+            <p>
+              Whether you're evaluating a specific capability or exploring how our platform can
+              support your broader clinical and operational strategy — our team is here to help.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="#">Contact Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-wordmark">HC<span>P</span></span>
+        </div>
+        <div class="footer-links">
+          <a href="#">EHR Solutions</a>
+          <a href="#">Clinical Workflow</a>
+          <a href="#">Patient Engagement</a>
+          <a href="#">Compliance &amp; HIPAA</a>
+          <a href="#">Revenue Cycle</a>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <small>© 2026 Healthcare Provider Solutions. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- ── ADMIN PANEL ── -->
+  <button id="admin-toggle" style="position:fixed;top:12px;right:12px;z-index:9999;padding:6px 12px;font-size:12px;font-weight:700;background:var(--navy);color:#fff;border:none;border-radius:4px;cursor:pointer;">Admin</button>
+  <div id="admin-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9998;"></div>
+  <div id="admin-panel-container" style="display:none;position:fixed;inset:0;z-index:9999;overflow-y:auto;padding:40px 20px;box-sizing:border-box;"></div>
+
+  <!-- ── KRE WIDGET ── -->
+  <div id="kre-widget-container"></div>
+
+  <script type="module">
+    import { KRERuntime } from './src/kre-runtime.js';
+    import { AdminPanel } from './src/components/admin-panel.js';
+
+    const hcpSettings = {
+      brandName:        'Healthcare Provider',
+      headerTitle:      'HCP AI Assistant',
+      headerStatus:     'Online · AI Assistant',
+      welcomeHeading:   'Hello!',
+      welcomeMessage:   "I'm your healthcare solutions specialist. Ask me about EHR integrations, clinical workflow automation, patient engagement tools, HIPAA compliance, or how our platform can support your organization.",
+      inputPlaceholder: 'Ask about healthcare solutions…',
+      footerText:       'Powered by <strong>Healthcare Provider</strong> + <strong>Kaltura AI</strong>',
+      bookBtnLabel:     'Book a Meeting',
+      bookBtnSubtext:   'Schedule with a specialist',
+      calendlyUrl:      'https://calendly.com/yairneumann11/30min',
+      avatarBtnLabel:   'Chat with AI Specialist',
+      avatarBtnSubtext: 'Start a voice conversation',
+      avatarViewTitle:  'Chat with HCP AI Specialist',
+      escalationText:   "It looks like you're evaluating solutions for your healthcare organization. Would you like to connect with a specialist?",
+      escalationLabel:  'Ready for you',
+      starterQ1:        'How does your EHR integration work with Epic and Cerner?',
+      starterQ2:        'What patient engagement tools do you offer?',
+      starterQ3:        'How do you support HIPAA compliance and auditing?',
+      starterQ4:        'Tell me about clinical workflow automation',
+      avatarChip1:      'Tell me about EHR integration',
+      avatarChip2:      'How do you handle HIPAA compliance?',
+      avatarChip3:      'What patient engagement tools are available?',
+      primaryColor:     '#0066CC',
+
+      // ── Kaltura credentials ──────────────────────────────────────────────
+      // genieKs: generate fresh before every demo — see CLAUDE.md for curl command
+      genieKs:          import.meta.env.VITE_GENIE_KS || '',
+      geniePartnerId:   '6510092',
+      playerPartnerId:  '6510092',
+      // playerUiconfId: get from Kaltura Conversational Studio (new widget for HCP-branded video)
+      playerUiconfId:   '57983212',
+
+      // ── Avatar credentials (Kaltura Conversational Studio / eSelf Studio) ─
+      // avatarClientId + avatarFlowId: from eself.studio or Kaltura Conversational Studio
+      // ⚠️  LSEG TEST CREDENTIALS — REPLACE BEFORE HANDOFF TO ERICK/NIC
+      avatarClientId:   '6931df33dd072609137dfe46', // REPLACE: TODO_AVATAR_CLIENT_ID (from HCP Conversational Studio)
+      avatarFlowId:     'agent-43',                 // REPLACE: TODO_AVATAR_FLOW_ID (from HCP Conversational Studio)
+
+      // ── PathFactory Chat Factory credentials ────────────────────────────
+      // ⚠️  LSEG TEST CREDENTIALS — REPLACE BEFORE HANDOFF TO ERICK/NIC
+      pfClientId:       'LB-0D743F24-200',                        // REPLACE: TODO_PF_CLIENT_ID
+      pfOrgId:          '7f85a6f8-b808-4313-8cea-00c487a2d510',   // REPLACE: TODO_PF_ORG_ID
+      pfContentPoolId:  '44d97920-4b70-41be-9e0b-7eaa922bc511',   // REPLACE: TODO_PF_CONTENT_POOL_ID
+      pfContextUuid:    '2e82d231-3e35-4a6d-91c2-b3fc7b336be6',   // REPLACE: TODO_PF_CONTEXT_UUID
+      pfCfBaseUrl:      'https://resourcehub.lseg.com',           // REPLACE: TODO_PF_CF_BASE_URL
+    };
+
+    const kre = new KRERuntime({ target: 'kre-widget-container', settings: hcpSettings });
+    kre.mount('kre-widget-container');
+
+    const adminContainer = document.getElementById('admin-panel-container');
+    const adminBackdrop  = document.getElementById('admin-backdrop');
+    const admin = new AdminPanel({ settings: kre._settings });
+    admin.mount(adminContainer);
+
+    document.getElementById('admin-toggle').addEventListener('click', () => {
+      const opening = adminContainer.style.display === 'none';
+      admin.toggle();
+      adminBackdrop.style.display = opening ? 'block' : 'none';
+    });
+    adminBackdrop.addEventListener('click', () => {
+      admin.toggle();
+      adminBackdrop.style.display = 'none';
+    });
+
+    const host = document.getElementById('kre-widget-container');
+    host.addEventListener('kre:livedata',          (e) => admin.updateLiveData(e.detail));
+    host.addEventListener('kre:ready',             () => console.log('[HCP KRE] Backend connected'));
+    host.addEventListener('kre:error',             (e) => console.error('[HCP KRE] Error:', e.detail));
+    host.addEventListener('kre:booking:confirmed', (e) => console.log('[HCP KRE] Booking:', e.detail));
+
+    window.__KRE_INSTANCE__ = kre;
+    window.__KRE_ADMIN__    = admin;
+  </script>
+
+  <script>
+    (function initCarousel() {
+      const slides  = Array.from(document.querySelectorAll('.slide'));
+      const dots    = Array.from(document.querySelectorAll('.dot'));
+      const prevBtn = document.getElementById('prev-slide');
+      const nextBtn = document.getElementById('next-slide');
+      let current = 0, timer = null;
+
+      function render(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      function startAuto() { stopAuto(); timer = setInterval(() => render(current + 1), 7000); }
+      function stopAuto()  { if (timer) { clearInterval(timer); timer = null; } }
+
+      dots.forEach(d => d.addEventListener('click', () => { render(Number(d.dataset.go || 0)); startAuto(); }));
+      prevBtn.addEventListener('click', () => { render(current - 1); startAuto(); });
+      nextBtn.addEventListener('click', () => { render(current + 1); startAuto(); });
+
+      const carousel = document.getElementById('hcp-carousel');
+      carousel.addEventListener('mouseenter', stopAuto);
+      carousel.addEventListener('mouseleave', startAuto);
+
+      render(0);
+      startAuto();
+    })();
+  </script>
+
+</body>
+</html>

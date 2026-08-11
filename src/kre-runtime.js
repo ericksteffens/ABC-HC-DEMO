@@ -42,8 +42,8 @@ const KRE_DEFAULTS = {
   // Groq enrichment
   groqApiKey: import.meta.env.VITE_GROQ_API_KEY || '',
   // Avatar (Kaltura Avatar SDK — clientId + flowId auth, no KS needed)
-  avatarClientId: '6931df33dd072609137dfe46',
-  avatarFlowId: 'agent-43',
+  avatarClientId: '6939a434c8ab03cbedb430b4',
+  avatarFlowId: 'agent-17',
   // Genie — 1-year KS, expires April 2027
   /*
   genieKs: 'Y2U1NmNmMmQwOGE4ZWU2NjQ0MGRmMzg0YzIyM2Y5ZGM1ZWRlNTFmMHw4MTE0NDE7ODExNDQxOzE4MDgyODkzODg7MDsxNzc2NzUzMzg4LjIxNzY7MDtzdmlldzoqLGdlbmllaWQ6MzgxNzg1NjkyLHNldHJvbGU6UExBWUJBQ0tfQkFTRV9ST0xFLHdpZGdldDoxOzs=',
@@ -52,11 +52,11 @@ const KRE_DEFAULTS = {
   playerUiconfId: '55937762',
   */
   
-  // Genie defaults — overridden by hcpSettings in hcp-demo.html
+  // Genie defaults — overridden by hcpSettings
   genieKs: '',
-  geniePartnerId: '6510092',
-  playerPartnerId: '6510092',
-  playerUiconfId: '',
+  geniePartnerId: '6525062',
+  playerPartnerId: '6525062',
+  playerUiconfId: '58066752',
 
   // Booking
   calendlyUrl: 'https://calendly.com/yairneumann11/30min',
@@ -440,8 +440,8 @@ export class KRERuntime {
 
     // Avatar config from settings (Kaltura Avatar SDK — clientId + flowId)
     this._avatarConfig = {
-      clientId: this._settings.avatarClientId || '6931df33dd072609137dfe46',
-      flowId: this._settings.avatarFlowId || 'agent-41',
+      clientId: this._settings.avatarClientId || '6939a434c8ab03cbedb430b4',
+      flowId: this._settings.avatarFlowId || 'agent-17',
     };
   }
 

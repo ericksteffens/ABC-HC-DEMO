@@ -3,25 +3,12 @@
  * Provides AI chat with RAG over corp.kaltura.com content
  */
 
-// Defaults — Kaltura demo content pool on corp.kaltura.com
-/*
-const DEFAULTS = {
-  baseUrl:       'https://jukebox.pathfactory.com/api/public/v3/cf_headless',
-  clientId:      'LB-14D000BB-11275',
-  orgId:         '37116a20-6c86-4cd3-a7db-dbcb6819deb5',
-  contentPoolId: 'd2477ec3-15ca-4243-bdec-b1d9bcc3b9ac',
-  contextUuid:   '081bdb89-de8b-407e-bd7b-aa9111027cbd',
-  cfBaseUrl:     'https://kaltura.pathfactory.com',
-};
-*/
-
-// AgTek demo content
 const DEFAULTS = {
   baseUrl:       'https://jukebox.pathfactory.com/api/public/v3/cf_headless',
   clientId:      'LB-8E64A905-11259',
   orgId:         '9e6e862a-8610-48d3-b505-00a312a4b70e',
-  contentPoolId: 'c536c025-8ef3-4a2a-8f3a-1c08c84e6a20',
-  contextUuid:   '55c8cc56-6df8-45db-94c6-24a0bc3d30b2',
+  contentPoolId: '326ad9bc-6baa-45ab-ac9f-c24aac1f6322',
+  contextUuid:   'd93de69f-68b1-4a85-9596-b0491e0a9d9b',
   cfBaseUrl:     'https://demo2026.pathfactory.com',
 };
 

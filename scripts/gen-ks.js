@@ -38,20 +38,20 @@ function writeEnvKey(path, key, value) {
 }
 
 const env = readEnv(resolve(root, '.env'));
-const secret = env.KALTURA_ADMIN_SECRET;
+const secret = process.env.KALTURA_ADMIN_SECRET || env.KALTURA_ADMIN_SECRET;
 
 if (!secret) {
-  console.warn('[gen-ks] KALTURA_ADMIN_SECRET not found in .env — skipping KS generation');
+  console.warn('[gen-ks] KALTURA_ADMIN_SECRET not found — skipping KS generation');
   process.exit(0);
 }
 
-console.log('[gen-ks] Generating fresh Genie KS for partner 6510092…');
+console.log('[gen-ks] Generating fresh Genie KS for partner 6525062…');
 
 const body = new URLSearchParams({
   secret,
   userId: 'demo-user',
   type: '2',
-  partnerId: '6510092',
+  partnerId: '6525062',
   expiry: '86400',
   privileges: 'setrole:PLAYBACK_BASE_ROLE,genieid:381785692',
   format: '1',

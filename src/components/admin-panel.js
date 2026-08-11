@@ -169,7 +169,7 @@ export class AdminPanel {
 
         <div class="admin-cards">
           <div class="admin-stat-card">
-            <div class="admin-stat-value">TODO_PF_CF_BASE_URL</div>
+            <div class="admin-stat-value">demo2026.pathfactory.com</div>
             <div class="admin-stat-label">Source Domain</div>
           </div>
           <div class="admin-stat-card">
@@ -418,7 +418,7 @@ export class AdminPanel {
             <div class="admin-stat-label">Avatar Status</div>
           </div>
           <div class="admin-stat-card">
-            <div class="admin-stat-value">6510092</div>
+            <div class="admin-stat-value">6525062</div>
             <div class="admin-stat-label">Partner ID</div>
           </div>
           <div class="admin-stat-card">
